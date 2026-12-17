@@ -1,0 +1,43 @@
+SWYNEX POWER BI INTERNSHIP – TASK 2
+Retail Sales Data Model – DAX Measures
+
+Create these measures in Power BI (Modeling > New measure):
+
+Total Sales = SUM(FactSales[Sales_INR])
+
+Total Orders = DISTINCTCOUNT(FactSales[Order_ID])
+
+Total Quantity = SUM(FactSales[Quantity])
+
+Average Order Value = DIVIDE([Total Sales], [Total Orders], 0)
+
+Average Selling Price = DIVIDE([Total Sales], [Total Quantity], 0)
+
+Sales Previous Month =
+CALCULATE(
+    [Total Sales],
+    DATEADD(DimDate[Date], -1, MONTH)
+)
+
+MoM Sales Change % =
+DIVIDE(
+    [Total Sales] - [Sales Previous Month],
+    [Sales Previous Month],
+    0
+)
+
+MODEL RELATIONSHIPS (dimension side 1 -> FactSales side many)
+DimDate[DateKey]       -> FactSales[DateKey]
+DimCustomer[CustomerKey] -> FactSales[CustomerKey]
+DimProduct[ProductKey] -> FactSales[ProductKey]
+DimLocation[LocationKey] -> FactSales[LocationKey]
+
+Set all relationships to Active, One-to-many, Single cross-filter direction.
+Mark DimDate as the Date table using DimDate[Date].
+Format Total Sales, Average Order Value and Average Selling Price as INR currency.
+Format MoM Sales Change % as Percentage.
+
+NOTE: The attached Excel workbook is model-ready data and documentation. It is not a PBIX.
+To submit a PBIX, load the workbook into Power BI Desktop on Windows, create the
+relationships and measures above, then save as .pbix. Power BI Desktop has no native
+macOS version.
